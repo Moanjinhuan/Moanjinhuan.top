@@ -29,25 +29,38 @@
     <link href="https://moanjinhuan.top/2026/09/20/three/"/>
     <id>https://moanjinhuan.top/2026/09/20/three/</id>
     <published>2026-09-20T01:51:11.000Z</published>
-    <updated>2026-09-20T01:51:11.000Z</updated>
+    <updated>2026-12-04T16:00:00.000Z</updated>
     <category term="学习"/>
-    <content type="html"><![CDATA[<h2 id="🔍-为什么是乱码？"><a href="#🔍-为什么是乱码？" class="headerlink" title="🔍 为什么是乱码？"></a>🔍 为什么是乱码？</h2><p>用的是 Windows 自带的“记事本”编辑的 index.ejs。记事本默认会用“ANSI（中文系统下是 GBK）”格式保存文件。</p>
-<p>但 Hexo 和浏览器默认用“UTF-8”格式去读。就像你用英语发音规则去读拼音，读出来肯定听不懂。</p>
+    <content type="html"><![CDATA[<h2 id="🔍-为什么是乱码？"><a href="#🔍-为什么是乱码？" class="headerlink" title="🔍 为什么是乱码？"></a>🔍 为什么是乱码？</h2><p>用 Windows 自带的「记事本」编辑 <code>index.ejs</code> 时，旧版记事本可能默认用 <strong>ANSI（中文系统下通常是 GBK）</strong> 保存文件。</p>
+<p>但 Hexo 读取源文件、浏览器解析网页时，默认期待的是 <strong>UTF-8</strong>。编码对不上，中文就会变成乱码。</p>
 <span id="more"></span>
 
-<h2 id="🛠️-两步解决乱码："><a href="#🛠️-两步解决乱码：" class="headerlink" title="🛠️ 两步解决乱码："></a>🛠️ 两步解决乱码：</h2><h3 id="第一步：在-HTML-里加上-UTF-8-声明（必须做）"><a href="#第一步：在-HTML-里加上-UTF-8-声明（必须做）" class="headerlink" title="第一步：在 HTML 里加上 UTF-8 声明（必须做）"></a>第一步：在 HTML 里加上 UTF-8 声明（必须做）</h3><p>打开 themes&#x2F;my-theme&#x2F;layout&#x2F;index.ejs 文件，把 <head> 那一块改成这样：</p>
-<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">head</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">meta</span> <span class="attr">charset</span>=<span class="string">&quot;utf-8&quot;</span>&gt;</span>  <span class="comment">&lt;!-- 核心就加这一行 --&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">title</span>&gt;</span>&lt;%= config.title %&gt;<span class="tag">&lt;/<span class="name">title</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">head</span>&gt;</span></span><br></pre></td></tr></table></figure>
-<h3 id="第二步：把文件重新保存为-UTF-8-格式（关键！）"><a href="#第二步：把文件重新保存为-UTF-8-格式（关键！）" class="headerlink" title="第二步：把文件重新保存为 UTF-8 格式（关键！）"></a>第二步：把文件重新保存为 UTF-8 格式（关键！）</h3><p>加了那行代码后，不要直接点保存，否则还是乱码。你需要另存为：</p>
-<p>在记事本里点击左上角的 “文件” -&gt; “另存为”。</p>
-<p>在底部找到 “编码” 下拉菜单。</p>
-<p>把原来的 ANSI 改为 UTF-8 。</p>
-<p>覆盖原来的 index.ejs 文件保存。</p>
-<p>💡 强烈建议：为了以后不再受这个乱码的折磨，强烈建议你花 5 分钟下载一个免费工具 VS Code（code.visualstudio.com）。VS Code 默认就是 UTF-8，而且能高亮显示代码，你改完后以后基本不会再遇到编码问题了。</p>
-<h2 id="🚀-第三步：重新预览"><a href="#🚀-第三步：重新预览" class="headerlink" title="🚀 第三步：重新预览"></a>🚀 第三步：重新预览</h2><p>去 Git Bash 里按 Ctrl + C 停掉之前的本地服务器，然后重新执行：</p>
+<h2 id="🛠️-三步解决乱码"><a href="#🛠️-三步解决乱码" class="headerlink" title="🛠️ 三步解决乱码"></a>🛠️ 三步解决乱码</h2><h3 id="第一步：在-里加-UTF-8-声明"><a href="#第一步：在-里加-UTF-8-声明" class="headerlink" title="第一步：在 &lt;head&gt; 里加 UTF-8 声明"></a>第一步：在 <code>&lt;head&gt;</code> 里加 UTF-8 声明</h3><p>打开主题的 <code>layout/layout.ejs</code>，找到 <code>&lt;head&gt;</code>，在里面加一行：</p>
+<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">head</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">meta</span> <span class="attr">charset</span>=<span class="string">&quot;utf-8&quot;</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">title</span>&gt;</span>&lt;%= config.title %&gt;<span class="tag">&lt;/<span class="name">title</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">head</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p>如果你的主题是单文件结构，完整的 <code>&lt;html&gt;</code> 直接写在 <code>layout/index.ejs</code> 里，那就改 <code>index.ejs</code> 的 <code>&lt;head&gt;</code>。正常分层的主题，<code>&lt;head&gt;</code> 在 <code>layout.ejs</code>，<code>index.ejs</code> 只放页面正文。</p>
+<p>注意：是在原有 <code>&lt;head&gt;</code> 里<strong>补上</strong> <code>&lt;meta charset=&quot;utf-8&quot;&gt;</code>，不要把整个 <code>&lt;head&gt;</code> 覆盖掉，否则可能丢失 CSS、SEO 等标签。</p>
+<h3 id="第二步：把文件重新保存为-UTF-8"><a href="#第二步：把文件重新保存为-UTF-8" class="headerlink" title="第二步：把文件重新保存为 UTF-8"></a>第二步：把文件重新保存为 UTF-8</h3><p>只加 <code>&lt;meta charset=&quot;utf-8&quot;&gt;</code> 不会把文件里已有的 ANSI 字节自动转成 UTF-8，必须重新保存编码。</p>
+<p>在记事本里：</p>
+<ol>
+<li>点击「文件」→「另存为」。</li>
+<li>在底部找到「编码」。</li>
+<li>把 ANSI 改成 <strong>UTF-8</strong>。</li>
+<li>覆盖原来的文件保存。</li>
+</ol>
+<p>新版 Windows 记事本可能默认就是 UTF-8，可以先看右下角显示的编码，不要盲目改。</p>
+<blockquote>
+<p>如果打开文件时中文已经变成乱码，先不要保存。保存编码不会把已经损坏的文字恢复，应该从备份&#x2F;Git 历史恢复，或者用 VS Code 以正确编码重新打开。</p>
+</blockquote>
+<h3 id="第三步：重新预览"><a href="#第三步：重新预览" class="headerlink" title="第三步：重新预览"></a>第三步：重新预览</h3><p>在 Git Bash 里按 <code>Ctrl + C</code> 停掉之前的本地服务器，然后执行：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">hexo clean</span><br><span class="line">hexo s</span><br></pre></td></tr></table></figure>
-<p>再去 <a href="http://localhost:4000/">http://localhost:4000</a> 看，乱码应该全消失，变成你写的中文了！</p>
+
+<p>再打开 <a href="http://localhost:4000/">http://localhost:4000</a>，中文应该就正常了。</p>
+<h2 id="💡-更省事的做法"><a href="#💡-更省事的做法" class="headerlink" title="💡 更省事的做法"></a>💡 更省事的做法</h2><p>建议安装 VS Code：<a href="https://code.visualstudio.com/">https://code.visualstudio.com/</a></p>
+<p>VS Code 默认使用 UTF-8，底部状态栏可以直接看到当前编码；如果发现文件是 GBK&#x2F;ANSI，可以点状态栏的编码切换并保存。</p>
 <hr>
-<h3 id="更新时间：2026年9月20日"><a href="#更新时间：2026年9月20日" class="headerlink" title="更新时间：2026年9月20日"></a><em>更新时间：2026年9月20日</em></h3>]]></content>
+<p>最初撰写：2026-09-20<br>最后更新：2026-12-05</p>
+]]></content>
   </entry>
   <entry>
     <title>删除或换掉 reimu 主题</title>
